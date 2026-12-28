@@ -32,10 +32,17 @@ class BankTest {
             assertEquals(200, api.getForEntity(url,String.class).getStatusCode().value()));
         assertEquals(e, api.getForObject(url,Bank.Event.class));
         if (Boolean.getBoolean("localModel")) {
-            int code = new ProcessBuilder("python3","agent.py",e.id().toString(),"--port",
+            Process agent = new ProcessBuilder("python3","agent.py",e.id().toString(),"--port",
                 String.valueOf(api.getRestTemplate().getUriTemplateHandler().expand("/").getPort()),"--live")
-                .inheritIO().start().waitFor();
-            assertEquals(0,code);
+                .redirectErrorStream(true).start();
+            if (!agent.waitFor(90,TimeUnit.SECONDS)) {
+                agent.destroyForcibly();
+                fail("Inference timeout");
+            }
+            String output = new String(agent.getInputStream().readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+            assertEquals(0,agent.exitValue(),output);
+            assertTrue(output.contains("P02@3"),output);
+            System.out.println(output);
         }
         api.postForEntity("/signals",new Bank.Event(e.id(),Bank.Signal.DISPUTE),String.class);
         await().atMost(15,TimeUnit.SECONDS).untilAsserted(() ->
