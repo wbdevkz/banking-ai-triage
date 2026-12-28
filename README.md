@@ -2,7 +2,7 @@
 
 **What should a payment operator see if a gateway times out and Kafka replays the event?**
 
-This Java 17 and Spring Boot reference implementation keeps a durable inbox on the payment side. A separate read-only Python agent retrieves a versioned policy and uses a local language model to draft a note. Slow inference never holds a Kafka partition. No payment credentials, customer records or money movement are involved.
+This Java 17–21 and Spring Boot reference implementation keeps a durable inbox on the payment side. A separate read-only Python agent retrieves a versioned policy and uses a local language model to draft a note. Slow inference never holds a Kafka partition. No payment credentials, customer records or money movement are involved.
 
 ```mermaid
 flowchart LR
@@ -19,7 +19,7 @@ flowchart LR
 
 ## Run the evidence path
 
-Use Java 17, Maven 3.9 and Python 3.10+. The test starts its own KRaft broker. No Docker or weights are needed for these checks.
+Use Java 17–21, Maven 3.9 and Python 3.10+. The test starts its own KRaft broker. No Docker or weights are needed for these checks.
 
 ```sh
 python3 -m unittest -v
