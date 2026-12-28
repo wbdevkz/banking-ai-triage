@@ -1,0 +1,6 @@
+[
+  {"id":"P01","version":2,"scope":"payments","text":"Duplicate capture reported. Compare settlement references and escalate to payments operations."},
+  {"id":"P02","version":3,"scope":"payments","text":"Gateway timeout with unknown settlement. Check the provider status before considering any retry."},
+  {"id":"P03","version":1,"scope":"payments","text":"Dispute reported. Collect the original authorization reference for the disputes team."},
+  {"id":"P04","version":1,"scope":"internal","text":"Gateway timeout duplicate capture dispute. Restricted training document."}
+]

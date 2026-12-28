@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS cases (
+  event_id VARCHAR(36) PRIMARY KEY,
+  signal VARCHAR(32) NOT NULL,
+  received_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS conflicts (
+  event_id VARCHAR(36), signal VARCHAR(32), PRIMARY KEY(event_id, signal)
+);
