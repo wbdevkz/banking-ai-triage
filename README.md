@@ -1,5 +1,7 @@
 # Banking AI triage
 
+[Java 17–21 implementation](java/) · Run the policy reviewer in Java alongside the original Kafka service.
+
 **What should a payment operator see if a gateway times out and Kafka replays the event?**
 
 This Java 17–21 and Spring Boot reference implementation keeps a durable inbox on the payment side. A separate read-only Python agent retrieves a versioned policy and uses a local language model to draft a note. Slow inference never holds a Kafka partition. No payment credentials, customer records or money movement are involved.
